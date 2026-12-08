@@ -44,11 +44,13 @@ Open http://localhost:5173. The GitHub pages work without a database. The contac
 | `JWT_SECRET` | `/admin` sessions | long random text |
 
 ## Deploy (free)
-**Vercel (recommended):** import the GitHub repo, add the environment variables above, and deploy. `vercel.json` handles the build and the API.
+**Netlify (recommended, site + API together):** `netlify.toml` builds the React app and runs the Express API as a Netlify Function at `/api/*`.
+1. Netlify → Add new site → Import from GitHub → pick this repo (build settings are read from `netlify.toml`).
+2. Site configuration → Environment variables: add `GITHUB_USERNAME`, `GITHUB_TOKEN` (optional), `MONGO_URI`, `ADMIN_PASSWORD`, `JWT_SECRET`.
+3. In MongoDB Atlas → Network Access, allow `0.0.0.0/0` (Netlify Functions have no fixed IP).
+4. Deploy, then check `https://<your-site>.netlify.app/api/health` returns `{"ok":true}`.
 
 **Render:** create a Web Service from the repo:
 - Build command: `npm install && npm run build`
 - Start command: `npm start`
 - Add the same environment variables. Do not set `NODE_ENV`.
-
-You can reuse your existing MongoDB Atlas cluster. Just change the database name in the URI to `portfolio`.

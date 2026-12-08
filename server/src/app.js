@@ -25,7 +25,7 @@ app.use('/api/admin', adminRoutes);
 
 // Single-server hosting (Render/Docker): serve the built React app. Vercel serves it itself.
 const dist = path.resolve(__dirname, '../../client/dist');
-if (process.env.NODE_ENV === 'production' && !process.env.VERCEL && fs.existsSync(dist)) {
+if (process.env.NODE_ENV === 'production' && !process.env.VERCEL && !process.env.NETLIFY && !process.env.LAMBDA_TASK_ROOT && fs.existsSync(dist)) {
   app.use(express.static(dist));
   app.get(/^\/(?!api).*/, (req, res) => res.sendFile(path.join(dist, 'index.html')));
 }
